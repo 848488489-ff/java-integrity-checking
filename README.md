@@ -1,5 +1,7 @@
 # Java Integrity Checking
 
+![PackSquash protection rejected](packsquash-rejected2.svg)
+
 [![English](https://raw.githubusercontent.com/848488489-ff/svg-assets/main/lang/english.svg)](README.md)
 [![Chinese](https://raw.githubusercontent.com/848488489-ff/svg-assets/main/lang/zh-cn.svg)](README_zh_cn.md)
 
