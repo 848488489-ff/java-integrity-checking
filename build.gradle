@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.integritycheck'
+// No version number: this tool deliberately carries none. The produced
+// archive is always java-integrity-checking.jar.
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}
+
+jar {
+    archiveBaseName = 'java-integrity-checking'
+    // No archiveVersion: the artifact name stays version-free.
+    manifest {
+        attributes 'Main-Class': 'com.integritycheck.Main',
+                   'Implementation-Title': 'Java Integrity Checking',
+                   // JDK 9+: let the jrt stdlib-load probe reach the internal
+                   // jrtfs types; JDK 8 has no modules and ignores this.
+                   'Add-Exports': 'java.base/jdk.internal.jrtfs ALL-UNNAMED'
+    }
+}
