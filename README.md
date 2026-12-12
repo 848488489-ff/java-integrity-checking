@@ -1,5 +1,8 @@
 # Java Integrity Checking
 
+[![English](https://raw.githubusercontent.com/848488489-ff/svg-assets/main/lang/english.svg)](README.md)
+[![Chinese](https://raw.githubusercontent.com/848488489-ff/svg-assets/main/lang/zh-cn.svg)](README_zh_cn.md)
+
 A Java command-line and Swing GUI tool for **testing a Java obfuscator**. It is
 obfuscated together with your real application: if the obfuscated copy still
 passes every check below, the obfuscator kept the program **usable**. A broken

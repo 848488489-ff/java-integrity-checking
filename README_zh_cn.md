@@ -1,5 +1,8 @@
 # Java 完整性检查（Java Integrity Checking）
 
+[![English](https://raw.githubusercontent.com/848488489-ff/svg-assets/main/lang/english.svg)](README.md)
+[![Chinese](https://raw.githubusercontent.com/848488489-ff/svg-assets/main/lang/zh-cn.svg)](README_zh_cn.md)
+
 一个用于**测试 Java 混淆器**的 Java 命令行与 Swing 图形界面工具。把它与你的真实程序
 一起混淆：如果混淆后的副本仍然通过下面所有检查，说明混淆器保持了程序的**可用性**；
 运行环境被破坏（混淆出错）则会显示 FAIL。
