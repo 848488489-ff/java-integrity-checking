@@ -20,6 +20,28 @@ public final class Main {
     private Main() {
     }
 
+    /**
+     * Application version, read from the jar manifest
+     * {@code Implementation-Version}; falls back to the build-generated
+     * {@code /version.properties} resource. Single source: {@code gradle.properties}.
+     */
+    public static String version() {
+        String v = Main.class.getPackage().getImplementationVersion();
+        if (v == null) {
+            try {
+                java.io.InputStream in = Main.class.getResourceAsStream("/version.properties");
+                if (in != null) {
+                    java.util.Properties p = new java.util.Properties();
+                    p.load(in);
+                    in.close();
+                    v = p.getProperty("version");
+                }
+            } catch (java.io.IOException ignored) {
+            }
+        }
+        return v != null ? v : "unknown";
+    }
+
     public static void main(String[] args) {
         boolean env = false;
         boolean selftest = false;
@@ -59,6 +81,9 @@ public final class Main {
                 gui = true;
             } else if (a.equals("--json")) {
                 json = true;
+            } else if (a.equals("-v") || a.equals("--version")) {
+                System.out.println(Lang.t("cli.version") + " " + version());
+                return;
             } else if (a.equals("--help")) {
                 help = true;
             } else {

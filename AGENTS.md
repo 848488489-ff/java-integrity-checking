@@ -7,9 +7,9 @@ rule is void and must be reverted immediately, and the violation must be
 reported to the maintainer.
 
 The intent of this policy is simple: the repository is English-first and
-maintainer-controlled. The tool deliberately carries **no version number**, so
-an agent never decides a version, never tags, never publishes a Release, and
-never describes its own machine in the history. If in doubt, ask.
+maintainer-controlled. The version lives in a single place (`gradle.properties`,
+SemVer); an agent never invents a version, never tags, never publishes a
+Release, and never describes its own machine in the history. If in doubt, ask.
 
 ## 1. Language: English only, narrow exceptions
 
@@ -37,14 +37,17 @@ JSON keys, option names) stay English and are not localization.
 of the author's or maintainer's native language. Non-ASCII characters are
 forbidden in commit messages.
 
-## 2. Version: none
+## 2. Versioning
 
-2.1 The project carries NO version number anywhere: no `version` in
-`build.gradle`, no `version.json`, no version tag, no version suffix in the
-produced artifact (`java-integrity-checking.jar`).
+2.1 The version lives in exactly one source: `gradle.properties`
+(`version=<semver>`). It is SemVer (MAJOR.MINOR.PATCH).
 
-2.2 An agent NEVER bumps a version, never creates a tag, never cuts a Release,
-and never adds a version field, without an explicit maintainer instruction.
+2.2 The produced artifact is `java-integrity-checking-<version>.jar`; the jar
+manifest carries `Implementation-Version`.
+
+2.3 A release bump edits `gradle.properties` only and updates the READMEs to
+match. An agent NEVER invents a version, creates a tag, cuts a Release, or
+adds a second version source without an explicit maintainer instruction.
 
 ## 3. Java and build quality
 

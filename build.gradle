@@ -3,8 +3,8 @@ plugins {
 }
 
 group = 'com.integritycheck'
-// No version number: this tool deliberately carries none. The produced
-// archive is always java-integrity-checking.jar.
+// Version is a single source: gradle.properties (SemVer). The produced
+// archive is java-integrity-checking-<version>.jar.
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
@@ -16,12 +16,20 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 8
 }
 
+// Bake the version (single source: gradle.properties) into a resource so the
+// in-app version is available even when not running from the jar manifest.
+processResources {
+    filesMatching('version.properties') {
+        expand(version: project.version)
+    }
+}
+
 jar {
     archiveBaseName = 'java-integrity-checking'
-    // No archiveVersion: the artifact name stays version-free.
     manifest {
         attributes 'Main-Class': 'com.integritycheck.Main',
                    'Implementation-Title': 'Java Integrity Checking',
+                   'Implementation-Version': project.version,
                    // JDK 9+: let the jrt stdlib-load probe reach the internal
                    // jrtfs types; JDK 8 has no modules and ignores this.
                    'Add-Exports': 'java.base/jdk.internal.jrtfs ALL-UNNAMED'

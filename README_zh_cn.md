@@ -9,7 +9,8 @@
 一起混淆：如果混淆后的副本仍然通过下面所有检查，说明混淆器保持了程序的**可用性**；
 运行环境被破坏（混淆出错）则会显示 FAIL。
 
-本工具**刻意不带版本号**，产物始终是 `java-integrity-checking.jar`。
+本工具的版本号来自单一来源（`gradle.properties`，SemVer，当前 **0.1.0**），
+产物为 `java-integrity-checking-0.1.0.jar`。
 
 ## 它能做什么
 
@@ -40,6 +41,7 @@ java -jar java-integrity-checking.jar [选项]
   --gui                      打开交互式 Swing 图形界面
   --all                      运行 env + selftest（默认）
   --json                     机器可读 JSON 输出
+  -v, --version              打印版本并退出
   --help                     显示帮助
 
 无选项 = --all
@@ -109,8 +111,20 @@ Java 完整性检查
 - Windows：`gradlew.bat build`
 - Linux / macOS：`./gradlew build`
 
-产物：`build/libs/java-integrity-checking.jar`（无版本后缀）。该 jar 可运行于
+产物：`build/libs/java-integrity-checking-0.1.0.jar`。该 jar 可运行于
 Java 8 及以上；以 `--release 8` 编译，仅依赖 JDK。
+
+## 发布（Release）
+
+版本号单一来源为 `gradle.properties`（SemVer）。应用内版本由
+`java -jar java-integrity-checking-<version>.jar -v` 显示。
+
+发布流程：
+
+1. 更新 `gradle.properties` 中的 `version`（若本文提及版本号也同步更新）。
+2. 构建后 `git tag v<version>` 并 `git push origin v<version>`。
+3. 从该 tag 创建 GitHub Release，例如
+   `gh release create v<version> --title "v<version>" --notes "<变更>"`。
 
 ## 许可证
 

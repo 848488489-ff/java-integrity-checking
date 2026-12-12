@@ -10,8 +10,8 @@ obfuscated together with your real application: if the obfuscated copy still
 passes every check below, the obfuscator kept the program **usable**. A broken
 runtime (a bad obfuscation pass) shows up as FAIL.
 
-The tool deliberately carries **no version number**, so the artifact is always
-`java-integrity-checking.jar`.
+The tool is versioned in a single source (`gradle.properties`, SemVer,
+currently **0.1.0**); the artifact is `java-integrity-checking-0.1.0.jar`.
 
 ## What it does
 
@@ -48,6 +48,7 @@ options:
   --gui                      open the interactive Swing GUI
   --all                      run env + selftest (default)
   --json                     machine-readable JSON output
+  -v, --version              print the version and exit
   --help                     show this help
 
 no options = --all
@@ -120,9 +121,21 @@ Requires JDK 8 or newer and the bundled Gradle wrapper.
 - Windows: `gradlew.bat build`
 - Linux / macOS: `./gradlew build`
 
-Output: `build/libs/java-integrity-checking.jar` (no version suffix). The jar
-runs on Java 8 and newer; it is compiled with `--release 8` and depends only on
-the JDK.
+Output: `build/libs/java-integrity-checking-0.1.0.jar`. The jar runs on Java 8
+and newer; it is compiled with `--release 8` and depends only on the JDK.
+
+## Release
+
+The version has a single source: `gradle.properties` (SemVer). The in-app
+version is shown by `java -jar java-integrity-checking-<version>.jar -v`.
+
+To cut a release:
+
+1. Bump `version` in `gradle.properties` (and update this README if it mentions
+   the version).
+2. Build, then `git tag v<version>` and `git push origin v<version>`.
+3. Create a GitHub release from the tag, e.g.
+   `gh release create v<version> --title "v<version>" --notes "<changes>"`.
 
 ## License
 
